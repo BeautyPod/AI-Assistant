@@ -53,7 +53,7 @@ button.card{cursor:pointer}button.card:hover,button.card:focus-visible{border-co
 .compact .opt b{font-size:.85rem;font-weight:600}.compact .mname{font-size:.95rem}.compact .sub{margin:-2px 0 4px 18px;padding-left:12px;border-left:2px solid rgba(96,165,250,.4)}
 .modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.65);display:grid;place-items:center;padding:16px}
 .modal-box{max-width:440px;width:100%;max-height:90vh;overflow:auto}
-.card.tap{cursor:pointer}.card.tap:hover{border-color:var(--accent-h);box-shadow:0 0 18px rgba(96,165,250,.4)}
+a.card{text-decoration:none}.card.link{text-decoration:none;cursor:pointer}.card.link:hover{border-color:var(--accent-h);box-shadow:0 0 18px rgba(96,165,250,.4)}.card.tap{cursor:pointer}.card.tap:hover{border-color:var(--accent-h);box-shadow:0 0 18px rgba(96,165,250,.4)}
 :root{--hdr:calc(61px + env(safe-area-inset-top,0px))}
 .svc-sticky{position:sticky;top:var(--hdr);z-index:6;background:var(--surface);margin:0 -4px;padding:6px 4px 0}
 .svc-sticky .main-box{margin:0;padding:12px 14px;box-shadow:0 6px 14px rgba(0,0,0,.35)}
@@ -316,6 +316,7 @@ ${(tot.pending||rango)?'<p class="note">El importe puede variar según la valora
 <button class="btn full" data-wa-voucher>Enviar mi decisión a la asistente</button>
 <button class="btn ghost full" style="margin-top:10px" data-wa-hablar="v">Deseo mejor hablar con la asistente</button></div>`;
 }
+const tiendaCard=()=>`<a class="card tienda" href="${TIENDA_URL}" target="_blank" rel="noopener noreferrer"><h3>Ir a la tienda</h3><p>Ver los productos en venta.</p><span class="btn ghost" style="margin-top:6px">Ir a la tienda ↗</span></a>`;
 const V={
 perfil(){return `
 <div class="panel"><h1>Bienvenido a BeautyPod</h1><p class="lead">Selecciona una opción.</p>
@@ -329,13 +330,14 @@ home(){const hab=S.perfil==="habitual";return back("perfil")+`
 <div class="grid g2">
  <div class="card big tap" data-go="limpiezas"><h3>Limpiezas y cuidados podológicos</h3>${hab?"":"<p>Para el cuidado de uñas, plantas y piel de tus pies.</p>"}<button class="btn" data-go="limpiezas">Entrar →</button></div>
  <div class="card big tap" data-go="locales"><h3>Tratamientos podológicos localizados</h3>${hab?"":"<p>Para problemas específicos que requieren atención localizada.</p>"}<button class="btn" data-go="locales">Entrar →</button></div>
-</div></div>`},
+</div>
+<a class="card big link" style="margin-top:14px" href="${TIENDA_URL}" target="_blank" rel="noopener noreferrer"><h3>Ir a la tienda</h3><p>Ver los productos en venta para nuestros clientes.</p><span class="btn" style="align-self:flex-start">Ir a la tienda ↗</span></a></div>`},
 
 limpiezas(){const hab=S.perfil==="habitual";return back("home")+`
 <div class="panel compact"><p class="eyebrow">Limpiezas y cuidados podológicos</p><h1>${hab?"¿Qué necesitas hoy?":"¿Qué problema deseas atender?"}</h1>
 ${hab?"":'<p class="lead">Selecciona el servicio que necesitas.</p>'}
 <div class="stack sm">${serviciosVisibles().map(s=>`<button class="card" data-main="${s.id}"><h3>${s.n}</h3>${hab?"":`<p>${s.d}</p>`}<span class="go">Seleccionar →</span></button>`).join("")}
-
+${tiendaCard()}
 </div></div>`},
 
 extras(){
@@ -356,7 +358,8 @@ ${ready?eleccionHTML():'<p class="note" style="margin-top:16px">Selecciona un ad
 locales(){return back("home")+`
 <div class="panel"><p class="eyebrow">Tratamientos localizados</p><h1>¿Qué problema deseas atender?</h1>
 <p class="lead">Selecciona el problema que deseas consultar.</p>
-<div class="grid g4">${PROBLEMAS.map(p=>`<button class="card" data-prob="${p.id}">${p.img?`<img class="photo" src="img/${p.img}.jpg" alt="${p.n}" loading="lazy">`:'<div class="noimg"></div>'}<h3>${p.n}</h3><span class="go">Entrar →</span></button>`).join("")}</div></div>`},
+<div class="grid g4">${PROBLEMAS.map(p=>`<button class="card" data-prob="${p.id}">${p.img?`<img class="photo" src="img/${p.img}.jpg" alt="${p.n}" loading="lazy">`:'<div class="noimg"></div>'}<h3>${p.n}</h3><span class="go">Entrar →</span></button>`).join("")}</div>
+<div style="margin-top:14px">${tiendaCard()}</div></div>`},
 
 problema(id){
   const p=PROBLEMAS.find(x=>x.id===id); if(!p) return V.locales();
