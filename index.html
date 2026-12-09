@@ -4,122 +4,134 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1c1c1c">
-<meta name="description" content="Asistente de servicios y consultas de BeautyPod, Matanzas, Cuba.">
+<meta name="description" content="Elige tu servicio de podología en Matanzas, Cuba, consulta precios y reserva por WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Asistente BeautyPod">
+<meta property="og:description" content="Elige tu servicio de podología en Matanzas, consulta precios y reserva por WhatsApp.">
+<meta property="og:image" content="https://beautypod.github.io/AI-Assistant/icons/icon-192.png">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icons/icon-192.png?v=4">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=4">
-<title>AI Assistant | BeautyPod</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:wght@400;700&family=Inter:wght@400;500;600&display=swap">
+<title>Asistente BeautyPod</title>
 <style>
-:root{--bg:#1c1c1c;--surface:#272727;--surface2:#333;--border:rgba(255,255,255,.08);--text:#f2f2f2;--muted:#a3a3a3;--soft:#d4d4d4;--accent:#60a5fa;--accent-h:#93c5fd;--on-accent:#0b1220;--r:12px;--fh:Cardo,Georgia,serif;--fb:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root{--bg:#1c1c1c;--surface:#272727;--surface2:#333;--border:rgba(255,255,255,.08);--text:#f2f2f2;--muted:#a3a3a3;--soft:#d4d4d4;--accent:#60a5fa;--accent-h:#93c5fd;--on-accent:#0b1220;--r:12px;--fh:Cardo,Georgia,serif;--fb:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--hdr:calc(61px + env(safe-area-inset-top,0px))}
 *{box-sizing:border-box}
-html{font-size:14px}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.55 var(--fb);min-height:100vh;display:flex;flex-direction:column}
+html{font-size:16px}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.55 var(--fb);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 button{font:inherit;cursor:pointer}a{color:inherit}
 h1,h2,h3{font-family:var(--fh);font-weight:700;line-height:1.2;margin:0}
+h1:focus{outline:none}
 .wrap{width:100%;max-width:960px;margin:0 auto;padding:0 16px}
 header{position:sticky;top:0;z-index:20;background:rgba(28,28,28,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand svg,.brand img{width:36px;height:36px;flex:none}
-.brand b{font-family:var(--fh);font-size:1.25rem;display:block;line-height:1.1}.brand small{color:var(--muted);font-size:.75rem}
-.weblink{color:var(--accent);text-decoration:none;font-size:.9rem;font-weight:500;white-space:nowrap}.weblink:hover{color:var(--accent-h)}
+.brand{text-decoration:none}
+.brand b{font-family:var(--fh);font-size:1.3rem;display:block;line-height:1.1}.brand small{color:var(--muted);font-size:.82rem}
+.weblink{color:var(--accent);text-decoration:none;font-size:.95rem;font-weight:500;white-space:nowrap;padding:10px 0}.weblink:hover{color:var(--accent-h)}
 main{flex:1;padding:24px 0 32px}
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px}
-.eyebrow{color:var(--muted);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px}
+.eyebrow{color:var(--muted);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px}
 h1{font-size:1.8rem;margin-bottom:6px}h2{font-size:1.35rem}
 .lead{color:var(--soft);margin:0 0 18px}
-.back{background:none;border:0;color:var(--accent);padding:8px 0;margin-bottom:8px;font-size:.9rem}
+.back{background:none;border:0;color:var(--accent);padding:0;margin-bottom:8px;font-size:.95rem;min-height:44px}
 .grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:8px;text-align:left;color:inherit;width:100%}
-.card h3{font-size:1.15rem}.card p{margin:0;color:var(--muted);font-size:.92rem}
+.card h3{font-size:1.15rem}.card p{margin:0;color:var(--muted);font-size:.95rem}
 .big{padding:22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:var(--r);border:0;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:var(--r);border:0;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none}
 .btn:hover{background:var(--accent-h)}.btn[disabled]{opacity:.4;cursor:not-allowed}
 .btn.full{width:100%}.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
-.go{color:var(--accent);font-size:.9rem;font-weight:500;margin-top:auto}
-button.card{cursor:pointer}button.card:hover,button.card:focus-visible{border-color:var(--accent)}
+.go{color:var(--accent);font-size:.95rem;font-weight:500;margin-top:auto}
+button.card,.card.link,.card.tap{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent-h);outline-offset:2px}
-.info{border-style:dashed;border-color:rgba(96,165,250,.45);background:transparent}
-.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface2);border:2px solid transparent;border-radius:var(--r);padding:14px 16px;width:100%;color:inherit;text-align:left;min-height:56px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface2);border:1px solid transparent;border-radius:var(--r);padding:14px 16px;width:100%;color:inherit;text-align:left;min-height:56px}
 .opt[aria-checked=true]{border-color:var(--accent);background:rgba(96,165,250,.12)}
-.opt b{font-weight:600}.opt small{display:block;color:var(--muted);font-size:.82rem}
+.opt b{font-weight:600}.opt small{display:block;color:var(--muted);font-size:.85rem}
 .dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--muted);flex:none;display:grid;place-items:center}
 .opt[aria-checked=true] .dot{background:var(--accent);border-color:var(--accent)}
 .opt[aria-checked=true] .dot::after{content:"✓";color:var(--on-accent);font-size:.8rem;font-weight:700}
 .stack{display:grid;gap:10px}
 .price{color:var(--accent);font-family:var(--fh);font-size:1.7rem;font-weight:700}
 .main-box{background:var(--surface2);border-radius:var(--r);padding:16px;margin:16px 0}
+.main-box p{margin:2px 0 8px;color:var(--muted);font-size:.9rem}
 .mname{font-family:var(--fh);font-size:1.15rem}
-.compact .card h3{font-size:.95rem}.compact .card p{font-size:.78rem}.compact .go{font-size:.78rem}.compact .card .btn{font-size:.85rem;min-height:40px}
-.compact .opt b{font-size:.85rem;font-weight:600}.compact .mname{font-size:.95rem}.compact .sub{margin:-2px 0 4px 18px;padding-left:12px;border-left:2px solid rgba(96,165,250,.4)}
+.compact .card h3{font-size:1rem}.compact .card p,.compact .go{font-size:.85rem}.compact .card .btn,.sm .btn{font-size:.9rem;min-height:44px}
+.compact .opt b{font-size:.92rem}.compact .opt small,.sm .opt small{font-size:.82rem;line-height:1.35;margin-top:2px}.compact .mname{font-size:1rem}.compact .sub{margin:-2px 0 4px 18px;padding-left:12px;border-left:2px solid rgba(96,165,250,.4)}
+.compact h2{font-size:1.1rem}.compact .note{font-size:.85rem}
 .modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.65);display:grid;place-items:center;padding:16px}
 .modal-box{max-width:440px;width:100%;max-height:90vh;overflow:auto}
-a.card{text-decoration:none}.card.link{text-decoration:none;cursor:pointer}.card.link:hover{border-color:var(--accent-h);box-shadow:0 0 18px rgba(96,165,250,.4)}.card.tap{cursor:pointer}.card.tap:hover{border-color:var(--accent-h);box-shadow:0 0 18px rgba(96,165,250,.4)}
-:root{--hdr:calc(61px + env(safe-area-inset-top,0px))}
+a.card{text-decoration:none}
+.tienda{flex-direction:row;align-items:center;gap:14px;padding:12px 16px;cursor:pointer}.tienda img{width:56px;height:56px;flex:none;border-radius:50%}.tienda div{flex:1;min-width:0}.tienda h3{font-size:1.05rem}.tienda:hover,.tienda:focus-visible{border-color:var(--accent-h);box-shadow:0 0 18px rgba(96,165,250,.4)}.tienda .go{margin:0;font-size:1.2rem}
 .svc-sticky{position:sticky;top:var(--hdr);z-index:6;background:var(--surface);margin:0 -4px;padding:6px 4px 0}
 .svc-sticky .main-box{margin:0;padding:12px 14px;box-shadow:0 6px 14px rgba(0,0,0,.35)}
 .svc-sticky::after{content:"";position:absolute;left:0;right:0;bottom:-16px;height:16px;background:linear-gradient(var(--surface),transparent);pointer-events:none}
 .svc-row{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
-.svc-sticky .mname{font-size:.95rem}.svc-sticky .price{font-size:1.4rem}
-.svc-row.tot{margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:.85rem;color:var(--soft)}.tot-v{color:var(--accent);font-family:var(--fh);font-size:1.15rem}
-.main-box p{font-size:.78rem}.compact h2{font-size:1.1rem}.compact .note{font-size:.78rem}
-.main-box p{margin:2px 0 8px;color:var(--muted);font-size:.9rem}
+.svc-sticky .mname{font-size:1rem}.svc-sticky .price{font-size:1.4rem}
 .sum{background:var(--surface2);border-radius:var(--r);padding:16px;margin:16px 0}
 .row{display:flex;justify-content:space-between;gap:12px;padding:6px 0}.row span:last-child{text-align:right;font-weight:600}
 .row.t{border-top:1px solid var(--border);margin-top:6px;padding-top:12px;font-size:1.1rem}.row.t span:last-child{color:var(--accent)}
-.note{color:var(--muted);font-size:.85rem;margin:10px 0}
+.note{color:var(--muted);font-size:.9rem;margin:10px 0}
 .pend{color:var(--muted);font-style:italic;font-weight:400}
 .photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block}
-.g4{grid-template-columns:repeat(2,1fr)}.sm .card h3{font-size:.95rem}.sm .card p{font-size:.78rem}.sm .go{font-size:.78rem}.sm .btn{min-height:40px;font-size:.85rem}.sm .card{padding:14px}.sm .opt{min-height:46px;padding:10px 14px}.sm .opt b{font-size:.85rem}.sm .opt small{font-size:.72rem}
+.g4{grid-template-columns:repeat(2,1fr)}.sm .card h3{font-size:1rem}.sm .card p,.sm .go{font-size:.85rem}.sm .card{padding:14px}.sm .opt{min-height:48px;padding:10px 14px}.sm .opt b{font-size:.92rem}
 .noimg{width:100%;aspect-ratio:16/9;border-radius:10px;background:var(--surface2)}@media(min-width:760px){.g4{grid-template-columns:repeat(3,1fr)}}
 .hero-img{max-width:420px;margin-bottom:14px}
-.off{background:var(--surface2);color:var(--soft);text-align:center;font-size:.85rem;padding:6px 12px}
+.off{background:var(--surface2);color:var(--soft);text-align:center;font-size:.9rem;padding:8px 12px}
+.toast{position:fixed;z-index:60;left:16px;right:16px;top:calc(72px + env(safe-area-inset-top));max-width:560px;margin:0 auto;background:var(--surface2);border:1px solid var(--accent);border-radius:var(--r);padding:12px 16px;font-size:.95rem;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.bar{position:fixed;z-index:30;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(39,39,39,.97);border-top:1px solid var(--accent);backdrop-filter:blur(10px)}
+.bar-t{flex:1;min-width:0}.bar-t small{display:block;color:var(--muted);font-size:.8rem;line-height:1.2}.bar-t b{font-family:var(--fh);font-size:1.2rem;color:var(--accent);line-height:1.2}
+.bar .btn{flex:none}
+.has-bar .site-footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .site-footer{border-top:1px solid var(--border);background:var(--surface);padding:28px 0 calc(28px + env(safe-area-inset-bottom))}
 .footer-inner{display:grid;gap:20px}
 .footer-brand .logo{display:flex;align-items:baseline;gap:10px;margin:0 0 8px;font-family:var(--fh);font-size:1.3rem;font-weight:700}
-.footer-brand p{margin:0;color:var(--soft);font-size:.9rem}
-.footer-address{font-style:italic;color:var(--soft);font-size:.9rem;line-height:1.7}
+.footer-brand p{margin:0;color:var(--soft);font-size:.95rem}
+.footer-address{font-style:italic;color:var(--soft);font-size:.95rem;line-height:1.8}
 .footer-address a{color:var(--accent);text-decoration:none}.footer-address a:hover{color:var(--accent-h)}
 .footer-social{display:flex;flex-wrap:wrap;gap:12px}
-.social-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:var(--accent);transition:background .15s,color .15s}
+.social-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.1);color:var(--accent)}
 .social-icon svg{width:22px;height:22px}
 .social-icon:hover,.social-icon:focus-visible{background:rgba(96,165,250,.22);color:var(--accent-h)}
-.footer-copy{margin:0;color:var(--soft);font-size:.85rem}
+.footer-copy{margin:0;color:var(--soft);font-size:.9rem}
 @media(min-width:760px){.footer-inner{grid-template-columns:1.1fr 1.3fr auto 1.2fr;align-items:start;gap:28px}.footer-copy{text-align:right}}
 .card,.opt{border-color:rgba(96,165,250,.38);box-shadow:0 0 12px rgba(96,165,250,.22),inset 0 0 0 1px rgba(96,165,250,.08)}
-.opt{border-width:1px}.opt[aria-checked=true]{border-width:1px;border-color:var(--accent);box-shadow:0 0 16px rgba(96,165,250,.45),inset 0 0 0 1px var(--accent)}
-button.card:hover,button.card:focus-visible{border-color:var(--accent-h);box-shadow:0 0 18px rgba(96,165,250,.4)}
-.compact .opt small{font-size:.72rem;line-height:1.35;margin-top:2px}
+.opt[aria-checked=true]{border-color:var(--accent);box-shadow:0 0 16px rgba(96,165,250,.45),inset 0 0 0 1px var(--accent)}
+.card.link:hover,.card.tap:hover,button.card:hover,button.card:focus-visible{border-color:var(--accent-h);box-shadow:0 0 18px rgba(96,165,250,.4)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(min-width:700px){h1{font-size:2.2rem}.panel{padding:28px}}
 </style>
 </head>
 <body>
-<div id="off" class="off" hidden>Sin conexión. Podrás seguir seleccionando; WhatsApp requiere conexión para completar el envío.</div>
+<div id="off" class="off" role="status" hidden>Sin conexión. Podrás seguir seleccionando; WhatsApp requiere conexión para completar el envío.</div>
+<div id="toast" class="toast" role="status" hidden></div>
 <header><div class="wrap">
-  <a class="brand" href="#/perfil" aria-label="BeautyPod AI Assistant">
-        <span><b>BeautyPod</b><small>Asistente virtual</small></span>
-  </a>
+  <a class="brand" href="#/perfil" aria-label="BeautyPod, asistente virtual. Ir al inicio"><b>BeautyPod</b><small>Asistente virtual</small></a>
   <a class="weblink" href="https://beautypod.github.io/Web/" target="_blank" rel="noopener">Ir a la página web</a>
 </div></header>
-<main><div class="wrap" id="app" aria-live="polite"></div></main>
+<main>
+  <noscript><div class="wrap"><div class="panel"><h1>BeautyPod</h1><p class="lead">Este asistente necesita JavaScript. Mientras tanto, escríbenos por <a href="https://wa.me/5353719118?text=%5BAI%5D%20Hola%2C%20quiero%20reservar%20una%20cita" style="color:var(--accent)">WhatsApp</a>.</p><p>Calle 298 y Calle 131, Pueblo Nuevo, Matanzas, Cuba.</p></div></div></noscript>
+  <div class="wrap" id="app"></div>
+</main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div class="footer-brand">
-      <p class="logo"><span>BeautyPod</span><small style="font-family:var(--fb);font-size:.75rem;font-weight:400;color:var(--muted)">Asistente virtual</small></p>
+      <p class="logo"><span>BeautyPod</span><small style="font-family:var(--fb);font-size:.8rem;font-weight:400;color:var(--muted)">Asistente virtual</small></p>
       <p>Podología y cuidado de pies en Matanzas, Cuba.</p>
     </div>
     <address class="footer-address">
       Calle 298 y Calle 131, Pueblo Nuevo, Matanzas, Cuba<br>
       <a href="https://maps.app.goo.gl/Axdd4hyurDcGLANy8" target="_blank" rel="noopener noreferrer">Ver ubicación en Google Maps<span class="sr-only"> (se abre en una pestaña nueva)</span></a><br>
+      <a href="https://wa.me/5353719118?text=%5BAI%5D%20Hola%2C%20quiero%20reservar%20una%20cita" target="_blank" rel="noopener noreferrer">WhatsApp: +53 5371 9118<span class="sr-only"> (se abre en una pestaña nueva)</span></a><br>
       <a href="sms:+5353719118">SMS: +53 5371 9118</a>
     </address>
     <nav class="footer-social" aria-label="Redes sociales y reseñas de BeautyPod">
-      <a class="social-icon" href="https://www.facebook.com/bpodpedicure" target="_blank" rel="noopener noreferrer" aria-label="BeautyPod en Facebook (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15 8.5h1.7V5.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3V15h2.7v8h3.1v-8h2.6l1.4-2.9h-3v-2c0-.8.2-1.6 1.9-1.6Z"/></svg></a>
-      <a class="social-icon" href="https://www.instagram.com/beautypodlinet?stkn=NXRxM3owdnd5Mzd5" target="_blank" rel="noopener noreferrer" aria-label="BeautyPod en Instagram (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg></a>
-      <a class="social-icon" href="https://t.me/bpplinet" target="_blank" rel="noopener noreferrer" aria-label="BeautyPod en Telegram (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.78 18.65c-.4 0-.33-.15-.47-.53l-1.18-3.87 9-5.35c.4-.24.06-.35-.22-.14l-11.1 6.98-1.9-.6c-.44-.14-.44-.43.09-.65l16.4-6.32c.36-.16.71.09.57.66l-2.79 13.14c-.2.9-.75 1.11-1.51.71l-4.16-3.07-2 1.93c-.23.23-.42.42-.73.42Z"/></svg></a>
-      <a class="social-icon" href="https://wa.me/5353719118?text=%5BPW%5D%20Hola%2C%20quiero%20reservar%20una%20cita" target="_blank" rel="noopener noreferrer" aria-label="BeautyPod en WhatsApp (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21l4.3-1.3A9.5 9.5 0 1 0 12 2.5Zm5.4 13.6c-.24.66-1.2 1.24-1.86 1.34-.5.08-1.1.11-1.78-.1-.4-.13-.93-.3-1.6-.6-2.8-1.2-4.63-4.06-4.77-4.25-.14-.19-1.14-1.52-1.14-2.9 0-1.37.72-2.05.97-2.33.26-.28.57-.35.76-.35h.55c.17 0 .4-.07.63.48.24.56.8 1.96.88 2.1.08.15.13.32.03.51-.1.19-.15.31-.28.47-.14.17-.3.38-.42.52-.14.16-.29.32-.13.6.17.29.75 1.19 1.6 1.93 1.1.94 2 1.22 2.3 1.36.29.14.46.12.63-.08.17-.19.71-.82.9-1.1.19-.28.37-.24.64-.14.27.1 1.68.79 1.97.93.29.14.48.21.55.33.07.12.07.68-.16 1.33Z"/></svg></a>
-      <a class="social-icon" href="https://www.tripadvisor.com/Attraction_Review-g663510-d28549168-Reviews-Beautypod_Podologia_y_Pedicura-Matanzas_Matanzas_Province_Cuba.html" target="_blank" rel="noopener noreferrer" aria-label="BeautyPod en Tripadvisor (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M2.4 9.6C5 7 8.3 5.8 12 5.8s7 1.2 9.6 3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="7.6" cy="14" r="3.8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.4" cy="14" r="3.8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7.6" cy="14" r="1.4" fill="currentColor"/><circle cx="16.4" cy="14" r="1.4" fill="currentColor"/><path d="M12 14.2l-1.3 1.9h2.6z" fill="currentColor"/></svg></a>
+      <a class="social-icon" href="https://www.facebook.com/bpodpedicure" target="_blank" rel="noopener noreferrer" aria-label="BeautyPod en Facebook (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15 8.5h1.7V5.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3V15h2.7v8h3.1v-8h2.6l1.4-2.9h-3v-2c0-.8.2-1.6 1.9-1.6Z"/></svg></a>
+      <a class="social-icon" href="https://www.instagram.com/beautypodlinet" target="_blank" rel="noopener noreferrer" aria-label="BeautyPod en Instagram (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg></a>
+      <a class="social-icon" href="https://t.me/bpplinet" target="_blank" rel="noopener noreferrer" aria-label="BeautyPod en Telegram (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.78 18.65c-.4 0-.33-.15-.47-.53l-1.18-3.87 9-5.35c.4-.24.06-.35-.22-.14l-11.1 6.98-1.9-.6c-.44-.14-.44-.43.09-.65l16.4-6.32c.36-.16.71.09.57.66l-2.79 13.14c-.2.9-.75 1.11-1.51.71l-4.16-3.07-2 1.93c-.23.23-.42.42-.73.42Z"/></svg></a>
+      <a class="social-icon" href="https://wa.me/5353719118?text=%5BAI%5D%20Hola%2C%20quiero%20reservar%20una%20cita" target="_blank" rel="noopener noreferrer" aria-label="BeautyPod en WhatsApp (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21l4.3-1.3A9.5 9.5 0 1 0 12 2.5Zm5.4 13.6c-.24.66-1.2 1.24-1.86 1.34-.5.08-1.1.11-1.78-.1-.4-.13-.93-.3-1.6-.6-2.8-1.2-4.63-4.06-4.77-4.25-.14-.19-1.14-1.52-1.14-2.9 0-1.37.72-2.05.97-2.33.26-.28.57-.35.76-.35h.55c.17 0 .4-.07.63.48.24.56.8 1.96.88 2.1.08.15.13.32.03.51-.1.19-.15.31-.28.47-.14.17-.3.38-.42.52-.14.16-.29.32-.13.6.17.29.75 1.19 1.6 1.93 1.1.94 2 1.22 2.3 1.36.29.14.46.12.63-.08.17-.19.71-.82.9-1.1.19-.28.37-.24.64-.14.27.1 1.68.79 1.97.93.29.14.48.21.55.33.07.12.07.68-.16 1.33Z"/></svg></a>
+      <a class="social-icon" href="https://www.tripadvisor.com/Attraction_Review-g663510-d28549168-Reviews-Beautypod_Podologia_y_Pedicura-Matanzas_Matanzas_Province_Cuba.html" target="_blank" rel="noopener noreferrer" aria-label="BeautyPod en Tripadvisor (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.4 9.6C5 7 8.3 5.8 12 5.8s7 1.2 9.6 3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="7.6" cy="14" r="3.8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.4" cy="14" r="3.8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7.6" cy="14" r="1.4" fill="currentColor"/><circle cx="16.4" cy="14" r="1.4" fill="currentColor"/><path d="M12 14.2l-1.3 1.9h2.6z" fill="currentColor"/></svg></a>
     </nav>
     <p class="footer-copy">© <span id="yr"></span> BeautyPod. Todos los derechos reservados.</p>
   </div>
@@ -128,33 +140,24 @@ button.card:hover,button.card:focus-visible{border-color:var(--accent-h);box-sha
 <script>
 /* ============ 1. CONFIGURACIÓN GENERAL ============ */
 const WHATSAPP_NUM = "5353719118";
+const PREFIJO_WA = "[AI] "; // identifica los mensajes que llegan desde este asistente
 
 /* ============ 2. TARIFAS ORIGINALES (no modificar) ============
-   base: número | [mín, máx] | null (pendiente de confirmación)
-   ajuste:false → excluida de los ajustes globales */
-const REFERENCIA_ORIGINAL = { id:"sano", precioCUP:1500, usd:3, tasa:500 };
+   base: número | [mín, máx] | null (pendiente de confirmación) */
+const REFERENCIA_ORIGINAL = { precioCUP:1500, tasa:500 };
 const TARIFAS = {
   corte:{base:500}, micoticas:{base:[800,1000]}, sano:{base:1500}, micotico:{base:[2000,2500]}, micosisTrat:{base:1000},
   tratOni_salon:{base:800}, tratOni_casa:{base:2500}, tratOni_pend:{base:null},
   grietas:{base:[2000,2500]}, micoGrietas:{base:[2500,3000]},
   // Adicionales (lista de la especialista en USD x 500 CUP/USD)
-  esmalte:{base:500},          // 1 USD
-  masaje5:{base:500},          // 1 USD
-  masaje10:{base:1000},        // 2 USD
-  cuppingPies:{base:1000},     // 2 USD (masaje y cupping en pies)
-  cuppingPantPies:{base:1500}, // 3 USD (masaje y cupping completo: pantorrillas + pies)
-  electro:{base:500},          // 1 USD
-  cosmetica:{base:500},        // 1 USD
-  // Tratamientos localizados: rango informativo en CUP (mín–máx de la lista de la especialista, a la tasa original 500 CUP/USD)
-  unaEncarnada:{base:[500,3000]},   // Espiculotomía / ortonixia: 1–6 USD
-  verrugas:{base:[1000,3000]},      // Papilomas: láser, cauterización con ácidos, legrado: 2–6 USD
-  // Por gravedad (USD de la especialista x 500)
+  esmalte:{base:500}, masaje5:{base:500}, masaje10:{base:1000}, cuppingPies:{base:1000}, cuppingPantPies:{base:1500}, electro:{base:500}, cosmetica:{base:500},
+  // Tratamientos localizados: rango informativo en CUP
+  unaEncarnada:{base:[500,3000]}, verrugas:{base:[1000,3000]},
+  // Por gravedad
   unaEncarnada_molestia:{base:500}, unaEncarnada_g1:{base:[1000,2000]}, unaEncarnada_g2:{base:1500}, unaEncarnada_g3:{base:[1500,3000]},
   verrugas_unica:{base:1000}, verrugas_multiples:{base:[2000,2500]},
   callosidades_leve:{base:1000}, callosidades_moderado:{base:[1000,1500]}, callosidades_severo:{base:[1500,2000]},
-  malOlor:{base:[1500,2000]},       // Queratólisis punctata: 3–4 USD
-  callosidades:{base:[1000,2000]},  // Helomas: 2–4 USD
-  onicomicosis:{base:[1000,2500]}   // Láser, ácidos, ELAN: 2–5 USD
+  malOlor:{base:[1500,2000]}, callosidades:{base:[1000,2000]}, onicomicosis:{base:[1000,2500]}
 };
 
 /* ============ 3. ACTUALIZACIÓN GLOBAL (elegir UNA modalidad) ============ */
@@ -164,22 +167,18 @@ const USD_TASA_ACTUAL = 500;             // Modalidad USD: nueva tasa CUP/USD
 
 /* ============ 4. CAMBIOS ESPECÍFICOS (prevalecen sobre lo global) ============
    Ejemplos: corte: 600,  grietas: [2200, 2700] */
-const CAMBIOS_ESPECIFICOS = {
-  // corte: 600,
-};
+const CAMBIOS_ESPECIFICOS = {};
 
 /* ============ 5. REGLAS DE COMPATIBILIDAD ============ */
 const ESMALTE_HABILITADO = { corte:true, micoticas:false, sano:true, micotico:false, grietas:true, micoGrietas:false };
-// Otros adicionales: sin matriz definida → se ofrecen en todos los servicios (pendiente de confirmar).
 const ADICIONAL_NO_COMPATIBLE = {}; // ej.: { parafina:["micoticas"] }
-// «Quiero comenzar tratamiento de onicomicosis»: el cliente elige dónde se aplica; sin elegir, queda a definir (total pendiente)
 const ONI_OPCIONES = [["salon","Tratamiento en el salón","tratOni_salon"],["casa","Fórmula ELAN (tratamiento en casa)","tratOni_casa"]];
 const ONI_INFO = {
   salon:"Ácidos podológicos especializados en onicomicosis, aplicados expresamente por la especialista.",
   casa:"Fórmula ELAN para aplicar en casa. Se usa diariamente."
 };
 const ONI_NOTA = "Para ayudar a la efectividad de cualquiera de los dos tratamientos, se recomienda realizar una limpieza de uña (desbaste mecánico) cada 15 días, máximo cada 21 días. No es obligatorio, pero se aconseja.";
-const TIENDA_URL = "https://beautypod.github.io/Web/tienda.html"; // más información sobre la fórmula ELAN
+const TIENDA_URL = "https://beautypod.github.io/Web/tienda.html";
 const TRAT_ONI_HABILITADO = { micoticas:true, micotico:true, micoGrietas:true };
 function adicionalCompatible(extraId, mainId){
   if(extraId==="tratOni") return TRAT_ONI_HABILITADO[mainId]===true;
@@ -197,11 +196,11 @@ const SERVICIOS = [
   {id:"grietas",n:"Servicio Preventivo Completo (Grietas)",d:"Servicio de limpieza completa con fisuras y grietas."},
   {id:"micoGrietas",n:"Servicio Preventivo Completo (Micótico y Grietas)",d:"Servicio de limpieza completa con grietas y onicomicosis."}
 ];
-const ADICIONALES = [ // d: descripción corta (basada en la web de BeautyPod)
+const ADICIONALES = [
   {id:"esmalte",n:"Esmalte",d:"Servicio cosmético para uñas sanas, cuidando la integridad de la uña."},
   {id:"masaje5",n:"Masaje manual de 5 minutos",d:"Masaje breve que relaja y alivia la sensación de cansancio y pesadez en los pies."},
   {id:"masaje10",n:"Masaje manual de 10 minutos",d:"Masaje más prolongado que relaja y alivia la sensación de cansancio y pesadez en los pies."},
-  {id:"cuppingPies",n:"Masaje y cupping en pies",d:"Masaje con ventosas que estimulan los tejidos de la planta del pie; puede ayudar a relajar la tensión y mejorar la circulación local."},
+  {id:"cuppingPies",n:"Masaje y cupping en pies",d:"Masaje con ventosas sobre la planta del pie; puede ayudar a relajar la tensión."},
   {id:"cuppingPantPies",n:"Masaje y cupping completo (pantorrillas y pies)",d:"Masaje con ventosas en pantorrillas y pies para ayudar a relajar la tensión y la pesadez."},
   {id:"electro",n:"Electroestimulación",d:"Aparatología que favorece la penetración de activos hidratantes y reparadores en la piel."},
   {id:"cosmetica",n:"Cosmética asistida con ultrasonido o LED",d:"Hidratación asistida con ultrasonido o luz LED para favorecer la absorción de los activos."},
@@ -235,7 +234,7 @@ const valido = n => typeof n==="number" && isFinite(n) && n>0;
 function normalizar(v){ // → [min,max] | null
   const a = Array.isArray(v)?v:[v];
   if(a.length<1||a.length>2||!a.every(valido)) return null;
-  const mn=Math.min(...a), mx=Math.max(...a); return [mn,mx];
+  return [Math.min(...a), Math.max(...a)];
 }
 function aplicarGlobal(id,base){
   const t=TARIFAS[id]; if(t.ajuste===false) return base;
@@ -243,8 +242,7 @@ function aplicarGlobal(id,base){
     const dif = CUP_PRECIO_ACTUAL_SANO - REFERENCIA_ORIGINAL.precioCUP;
     return base.map(x=>redondear(x+dif));
   }
-  if(MODALIDAD_GLOBAL==="USD")
-    return base.map(x=>redondear(x/REFERENCIA_ORIGINAL.tasa*USD_TASA_ACTUAL));
+  if(MODALIDAD_GLOBAL==="USD") return base.map(x=>redondear(x/REFERENCIA_ORIGINAL.tasa*USD_TASA_ACTUAL));
   return base;
 }
 /* Devuelve {min,max} o {pending:true} */
@@ -260,16 +258,18 @@ function precio(id){
 }
 function total(ids){
   let mn=0,mx=0;
-  for(const id of ids){ const p=precio(id); if(p.pending) return {pending:true}; mn+=p.min; mx+=p.max;}
+  for(const id of ids){ const p=precio(id); if(p.pending) return {pending:true}; mn+=p.min; mx+=p.max; }
   return {min:mn,max:mx};
 }
 const num = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
 function fmt(p){ if(p.pending) return null; return (p.min===p.max?num(p.min):num(p.min)+"–"+num(p.max))+" CUP"; }
-const fmtOP = p => fmt(p) || '<span class="pend">Precio pendiente de confirmación</span>';
-const fmtTxt = p => fmt(p) || "Precio pendiente de confirmación";
+const PEND = "A confirmar en consulta";
+const fmtOP = p => fmt(p) || '<span class="pend">Precio a confirmar en consulta</span>';
+const fmtTxt = p => fmt(p) || PEND;
 
 /* ============ 8. ESTADO ============ */
-let S={main:null,extras:[],none:false,nivel:{},oniOpcion:null,origen:null,locked:false,area:"limpiezas",perfil:null};
+const S0=()=>({main:null,extras:[],none:false,nivel:{},oniOpcion:null,origen:null,locked:false,area:"limpiezas",perfil:null,visto:false});
+let S=S0();
 try{ S=Object.assign(S,JSON.parse(sessionStorage.getItem("bp_sel")||"{}")); }catch(e){}
 const save=()=>{try{sessionStorage.setItem("bp_sel",JSON.stringify(S))}catch(e){}};
 const extrasValidos=()=>S.extras.filter(e=>adicionalCompatible(e,S.main));
@@ -280,24 +280,31 @@ const svc=id=>SERVICIOS.find(s=>s.id===id);
 const ext=id=>ADICIONALES.find(s=>s.id===id);
 
 /* ============ 9. WHATSAPP ============ */
+function aviso(m){
+  const t=document.getElementById("toast"); t.textContent=m; t.hidden=false;
+  clearTimeout(aviso.t); aviso.t=setTimeout(()=>{t.hidden=true},6000);
+}
 function abrirWA(texto){
   if(S.perfil==="habitual") texto=texto.replace("Hola, BeautyPod.","Hola, BeautyPod. Soy cliente habitual.");
-  if(!navigator.onLine){alert("WhatsApp requiere conexión a internet. Cuando vuelvas a tener conexión, podrás completar el envío.");return;}
-  window.open("https://wa.me/"+WHATSAPP_NUM+"?text="+encodeURIComponent(texto),"_blank","noopener");
+  if(!navigator.onLine) return aviso("WhatsApp necesita conexión a internet. Cuando la recuperes, vuelve a tocar el botón.");
+  const u="https://wa.me/"+WHATSAPP_NUM+"?text="+encodeURIComponent(PREFIJO_WA+texto);
+  const w=window.open(u,"_blank");
+  if(w) w.opener=null; else location.href=u; // si el navegador bloquea la ventana, abre en la misma pestaña
 }
 function textoVoucher(){
   const ex=extrasValidos(), tot=total([S.main,...ex].map(pid));
   let t="Hola, BeautyPod. Esta es mi elección:\n\nServicio: "+svc(S.main).n+"\n\nAdicionales:\n";
-  t+= ex.length? ex.map(e=>"- "+ext(e).n+(e==="tratOni"?" ("+(oniTxt()||"a definir con la asistente")+")":"")).join("\n") : "- Ninguno";
-  t+="\n\nTotal: "+(tot.pending?"pendiente de confirmación":fmt(tot));
+  t+= ex.length? ex.map(e=>"- "+ext(e).n+(e==="tratOni"?" ("+(oniTxt()||"a definir con BeautyPod")+")":"")).join("\n") : "- Ninguno";
+  t+="\n\nTotal: "+(tot.pending?"a confirmar en consulta":fmt(tot));
   t+="\n\nQuisiera coordinar una cita.";
   return t;
 }
 
 /* ============ 10. VISTAS ============ */
-const robot='<svg viewBox="0 0 48 48" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="16" width="24" height="20" rx="6"/><circle cx="19" cy="26" r="2" fill="#60a5fa"/><circle cx="29" cy="26" r="2" fill="#60a5fa"/><path d="M24 16v-5"/><circle cx="24" cy="9" r="2"/><path d="M8 24v6M40 24v6M8 30c0 5 4 8 10 8h2"/><circle cx="21" cy="38" r="1.5" fill="#60a5fa"/></svg>';
-
-const back=(to,label="Volver")=>((to==="home"||to==="perfil")&&S.locked)?"":`<button class="back" data-go="${to}">← ${label}</button>`;
+const back=(to,label="Volver")=>((to==="home"||to==="perfil")&&S.locked)
+  ?'<button class="back" data-reset>↺ Empezar de nuevo</button>'
+  :`<button class="back" data-go="${to}">← ${label}</button>`;
+const bar=(l,v,a,t)=>`<div class="bar"><div class="bar-t"><small>${l}</small><b>${v}</b></div><button class="btn" ${a}>${t}</button></div>`;
 
 function eleccionHTML(){
   const m=S.main, ex=extrasValidos(), tot=total([m,...ex].map(pid));
@@ -307,17 +314,22 @@ function eleccionHTML(){
 <div class="sum"><p class="eyebrow">Servicio principal</p>
 <div class="row"><span>${svc(m).n}</span><span>${fmtOP(precio(m))}</span></div>
 <p class="eyebrow" style="margin-top:14px">Adicionales</p>
-${ex.length?ex.map((e,i)=>`<div class="row"><span>Adicional ${i+1}: ${ext(e).n}${e==="tratOni"&&oniTxt()?" · "+oniTxt():""}</span><span>${e==="tratOni"&&!oniTxt()?'<span class="pend">A definir con la asistente</span>':""}</span></div>`).join(""):'<div class="row"><span>Ninguno</span><span></span></div>'}
-<div class="row t"><span>Total</span><span>${tot.pending?'<span class="pend" style="font-size:.85rem">Pendiente de confirmación</span>':fmt(tot)}</span></div></div>
+${ex.length?ex.map((e,i)=>`<div class="row"><span>Adicional ${i+1}: ${ext(e).n}${e==="tratOni"&&oniTxt()?" · "+oniTxt():""}</span><span>${e==="tratOni"&&!oniTxt()?'<span class="pend">A definir con BeautyPod</span>':""}</span></div>`).join(""):'<div class="row"><span>Ninguno</span><span></span></div>'}
+<div class="row t"><span>Total</span><span>${tot.pending?'<span class="pend" style="font-size:.9rem">'+PEND+'</span>':fmt(tot)}</span></div></div>
 ${ex.includes("tratOni")?`<p class="note"><b style="color:var(--soft)">Recomendación:</b> ${ONI_NOTA}</p>`:""}
 ${(tot.pending||rango)?'<p class="note">El importe puede variar según la valoración profesional.</p>':''}
 <p class="note">Este es un resumen de tu elección. La cita no queda confirmada hasta que BeautyPod responda tu mensaje.</p>
 <p class="note"><b style="color:var(--soft)">Formas de pago:</b> efectivo o transferencia por Transfermóvil.</p>
-<button class="btn full" data-wa-voucher>Enviar mi decisión a la asistente</button>
-<button class="btn ghost full" style="margin-top:10px" data-wa-hablar="v">Deseo mejor hablar con la asistente</button></div>`;
+<button class="btn ghost full" data-wa-hablar="v">Prefiero hablar con una persona</button></div>`;
 }
-const tiendaCard=()=>`<a class="card tienda" href="${TIENDA_URL}" target="_blank" rel="noopener noreferrer"><h3>Ir a la tienda</h3><p>Ver los productos en venta.</p><span class="btn ghost" style="margin-top:6px">Ir a la tienda ↗</span></a>`;
+const tiendaCard=()=>`<a class="card tienda" href="${TIENDA_URL}" target="_blank" rel="noopener noreferrer"><img src="img/tienda.png" alt="" width="56" height="56" loading="lazy" decoding="async"><div><h3>Entra a nuestra tienda</h3><p>Ver los productos en venta.</p></div><span class="go" aria-hidden="true">↗</span></a>`;
 const V={
+bienvenida(){return `
+<div class="panel"><h1>Bienvenido a BeautyPod</h1>
+<p class="lead">Elige tu servicio, mira los precios y envía tu elección por WhatsApp.</p>
+<p class="note">Los precios son informativos y pueden variar tras la valoración de la especialista. La cita queda confirmada cuando BeautyPod responda tu mensaje.</p>
+<button class="btn full" data-iniciar>Iniciar</button></div>`},
+
 perfil(){return `
 <div class="panel"><h1>Bienvenido a BeautyPod</h1><p class="lead">Selecciona una opción.</p>
 <div class="grid g2">
@@ -331,7 +343,7 @@ home(){const hab=S.perfil==="habitual";return back("perfil")+`
  <div class="card big tap" data-go="limpiezas"><h3>Limpiezas y cuidados podológicos</h3>${hab?"":"<p>Para el cuidado de uñas, plantas y piel de tus pies.</p>"}<button class="btn" data-go="limpiezas">Entrar →</button></div>
  <div class="card big tap" data-go="locales"><h3>Tratamientos podológicos localizados</h3>${hab?"":"<p>Para problemas específicos que requieren atención localizada.</p>"}<button class="btn" data-go="locales">Entrar →</button></div>
 </div>
-<a class="card big link" style="margin-top:14px" href="${TIENDA_URL}" target="_blank" rel="noopener noreferrer"><h3>Ir a la tienda</h3><p>Ver los productos en venta para nuestros clientes.</p><span class="btn" style="align-self:flex-start">Ir a la tienda ↗</span></a></div>`},
+<div style="margin-top:14px">${tiendaCard()}</div></div>`},
 
 limpiezas(){const hab=S.perfil==="habitual";return back("home")+`
 <div class="panel compact"><p class="eyebrow">Limpiezas y cuidados podológicos</p><h1>${hab?"¿Qué necesitas hoy?":"¿Qué problema deseas atender?"}</h1>
@@ -346,86 +358,108 @@ extras(){
   items.sort((x,y)=>(y.id==="tratOni")-(x.id==="tratOni"));
   return back(loc?"locales":"limpiezas")+`
 <div class="panel"><p class="eyebrow">Personaliza tu servicio</p><h1>¿Deseas agregar algo más?</h1>
-${loc?`<img class="photo" style="margin-bottom:12px" src="img/onicomicosis.jpg" alt="Onicomicosis">`:""}
+${loc?`<img class="photo" style="margin-bottom:12px" src="img/onicomicosis.jpg" alt="Onicomicosis" decoding="async">`:""}
 <div class="svc-sticky"><div class="main-box"><div class="svc-row"><b class="mname">${svc(m).n}</b><div class="price" style="${precio(m).pending?'font-size:1rem':''}">${fmtOP(precio(m))}</div></div></div></div>
 ${svc(m).d?`<p class="note" style="margin:16px 0 0">${svc(m).d}</p>`:""}
-<div class="compact"><h2 style="font-size:1.05rem;margin-top:16px">Servicios adicionales</h2><p class="note" style="font-size:.78rem">Puedes elegir los que desees.</p>
-<div class="stack sm" role="group"><button class="opt" role="checkbox" aria-checked="${S.none}" data-none><span><b>No deseo ningún servicio adicional</b>${S.none?"<small>Desmarca para ver los adicionales</small>":""}</span><span class="dot"></span></button>
+<div class="compact"><h2 style="font-size:1.1rem;margin-top:16px">Servicios adicionales</h2><p class="note">Puedes elegir los que desees.</p>
+<div class="stack sm" role="group" aria-label="Servicios adicionales"><button class="opt" role="checkbox" aria-checked="${S.none}" data-none><span><b>No deseo ningún servicio adicional</b>${S.none?"<small>Desmarca para ver los adicionales</small>":""}</span><span class="dot"></span></button>
 ${S.none?"":items.map(a=>`<button class="opt" role="checkbox" aria-checked="${ex.includes(a.id)}" data-extra="${a.id}"><span><b>${a.n}</b><small>${a.d}</small></span><span class="dot"></span></button>${a.id==="tratOni"&&ex.includes("tratOni")?`<div class="stack sub"><button class="opt" data-oni-change><span><b>${oniTxt()||"Elegir tratamiento"}</b><small>${S.oniOpcion?"Toca para cambiar":"Elige uno de los dos tratamientos"}</small></span></button></div>`:""}`).join("")}</div></div>
 ${ready?eleccionHTML():'<p class="note" style="margin-top:16px">Selecciona un adicional o «No deseo ningún servicio adicional» para ver tu elección.</p>'}
-</div>`},
+</div>`+(ready?bar("Total",tot.pending?PEND:fmt(tot),"data-wa-voucher","Enviar por WhatsApp"):"")},
 
 locales(){return back("home")+`
 <div class="panel"><p class="eyebrow">Tratamientos localizados</p><h1>¿Qué problema deseas atender?</h1>
 <p class="lead">Selecciona el problema que deseas consultar.</p>
-<div class="grid g4">${PROBLEMAS.map(p=>`<button class="card" data-prob="${p.id}">${p.img?`<img class="photo" src="img/${p.img}.jpg" alt="${p.n}" loading="lazy">`:'<div class="noimg"></div>'}<h3>${p.n}</h3><span class="go">Entrar →</span></button>`).join("")}</div>
+<div class="grid g4">${PROBLEMAS.map(p=>`<button class="card" data-prob="${p.id}">${p.img?`<img class="photo" src="img/${p.img}.jpg" alt="" loading="lazy" decoding="async">`:'<div class="noimg"></div>'}<h3>${p.n}</h3><span class="go">Entrar →</span></button>`).join("")}</div>
 <div style="margin-top:14px">${tiendaCard()}</div></div>`},
 
 problema(id){
   const p=PROBLEMAS.find(x=>x.id===id); if(!p) return V.locales();
   const pr=precio(id), niv=p.niveles||[], sel=(S.nivel||{})[id]||null, nivSel=niv.find(x=>x[0]===sel);
+  const bv=niv.length?(sel?fmtTxt(precio(sel)):"Según valoración"):fmtTxt(pr);
   return back("locales")+`
 <div class="panel"><p class="eyebrow">Tratamientos localizados</p><h1>${p.n}</h1>
-${p.img?`<img class="photo hero-img" src="img/${p.img}.jpg" alt="${p.n}">`:""}
+${p.img?`<img class="photo hero-img" src="img/${p.img}.jpg" alt="${p.n}" decoding="async">`:""}
 <p class="lead">${p.t}</p><p style="margin:0 0 14px">${p.a}</p>
 ${niv.length?`<h2 style="margin:6px 0 4px">¿Cómo se encuentra?</h2><p class="note" style="margin-top:0">Marca la opción que más se parezca a tu caso.</p>
-<div class="stack" role="radiogroup">${niv.map(([lid,n,d])=>`<button class="opt" role="radio" aria-checked="${sel===lid}" data-nivel="${p.id}|${lid}"><span><b>${n}</b><small>${d}</small></span><span class="dot"></span></button>`).join("")}</div>
+<div class="stack" role="radiogroup" aria-label="Estado del problema">${niv.map(([lid,n,d])=>`<button class="opt" role="radio" aria-checked="${sel===lid}" data-nivel="${p.id}|${lid}"><span><b>${n}</b><small>${d}</small></span><span class="dot"></span></button>`).join("")}</div>
 ${sel?`<div class="main-box"><p>Precio para «${nivSel[1]}»</p><div class="price">${fmtOP(precio(sel))}</div><p style="margin:8px 0 0">El precio depende del diagnóstico realizado por la especialista.</p></div>`:""}`
 :(pr.pending?"":`<div class="main-box"><p>Rango de precio informativo</p><div class="price">${fmt(pr)}</div><p style="margin:8px 0 0">El precio depende del diagnóstico realizado por la especialista.</p></div>`)}
 <p class="note"><b style="color:var(--soft)">Formas de pago:</b> efectivo o transferencia por Transfermóvil.</p>
-<p class="note" style="margin-top:0">Si deseas más detalles, puedes hablar con la asistente por WhatsApp.</p>
-<button class="btn full" data-wa-prob="${p.id}">${p.id==="onicomicosis"?"Diagnóstico y solicitud de tratamiento":"Enviar mi decisión a la asistente"}</button>
-<button class="btn ghost full" style="margin-top:10px" data-wa-hablar="${p.id}">Deseo mejor hablar con la asistente</button></div>`}
+<p class="note" style="margin-top:0">Si deseas más detalles, puedes escribir a BeautyPod por WhatsApp.</p>
+<button class="btn ghost full" data-wa-hablar="${p.id}">Prefiero hablar con una persona</button></div>`+bar("Precio",bv,`data-wa-prob="${p.id}"`,"Enviar por WhatsApp")}
 };
 
 /* ============ 11. NAVEGACIÓN ============ */
-let oniTmp=null, lastView=null;
+let oniTmp=null, lastView=null, started=false;
+const FK=["data-extra","data-none","data-nivel","data-oni-change"];
+function focusKey(){const a=document.activeElement; if(!a||!a.closest||!a.closest("#app")) return null; for(const k of FK) if(a.hasAttribute(k)) return [k,a.getAttribute(k)]; return null;}
+function refocus(f){ if(!f) return; const e=[...document.querySelectorAll("#app ["+f[0]+"]")].find(x=>x.getAttribute(f[0])===f[1]); if(e) e.focus({preventScroll:true}); }
 function closeModal(){ const m=document.getElementById("modal"); if(m) m.remove(); document.body.style.overflow=""; }
+function closeOni(){ closeModal(); route(); const o=document.querySelector('#app [data-extra="tratOni"]'); if(o) o.focus({preventScroll:true}); }
+function cancelOni(){ if(!S.oniOpcion) S.extras=S.extras.filter(x=>x!=="tratOni"); save(); closeOni(); }
 function openOniModal(){ closeModal(); oniTmp=S.oniOpcion; const m=document.createElement("div"); m.id="modal"; m.className="modal"; document.body.appendChild(m); document.body.style.overflow="hidden"; renderOniModal(); }
 function renderOniModal(){
   const m=document.getElementById("modal"); if(!m) return;
   m.innerHTML=`<div class="panel modal-box" role="dialog" aria-modal="true" aria-label="Tratamiento de onicomicosis">
   <p class="eyebrow">Tratamiento de onicomicosis</p><h2 style="margin-bottom:6px">Elige uno de los dos tratamientos</h2>
   <p class="note" style="margin-top:0">Son completamente distintos entre sí.</p>
-  <div class="stack">${ONI_OPCIONES.map(([k,n,t])=>`<button class="opt" role="radio" aria-checked="${oniTmp===k}" data-oni-pick="${k}"><span><b>${n}</b><small>${ONI_INFO[k]}</small></span><span class="dot"></span></button>`).join("")}</div>
+  <div class="stack" role="radiogroup" aria-label="Tratamiento">${ONI_OPCIONES.map(([k,n])=>`<button class="opt" role="radio" aria-checked="${oniTmp===k}" data-oni-pick="${k}"><span><b>${n}</b><small>${ONI_INFO[k]}</small></span><span class="dot"></span></button>`).join("")}</div>
   <p class="note"><a href="${TIENDA_URL}" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Más información sobre la fórmula ELAN en la tienda</a></p>
   <div class="main-box" style="margin:12px 0;border-left:3px solid var(--accent)"><p style="margin:0;color:var(--soft)"><b>Recomendación:</b> ${ONI_NOTA}</p></div>
   <button class="btn full" data-oni-ok ${oniTmp?"":"disabled"}>Aceptar</button>
   <button class="back" style="width:100%;text-align:center;margin:8px 0 0" data-oni-cancel>Cancelar</button></div>`;
+  const f=m.querySelector("[aria-checked=true]")||m.querySelector(".opt"); if(f) f.focus();
 }
+document.addEventListener("keydown",e=>{
+  const m=document.getElementById("modal"); if(!m) return;
+  if(e.key==="Escape"){ e.preventDefault(); return cancelOni(); }
+  if(e.key!=="Tab") return;
+  const f=[...m.querySelectorAll("button:not([disabled]),a[href]")]; if(!f.length) return;
+  const i=f.indexOf(document.activeElement);
+  if(e.shiftKey&&i<=0){ e.preventDefault(); f[f.length-1].focus(); }
+  else if(!e.shiftKey&&i===f.length-1){ e.preventDefault(); f[0].focus(); }
+});
 function route(){
   const [v,arg]=(location.hash.replace(/^#\/?/,"")||"perfil").split("/");
-  let view=v==="voucher"?"extras":(V[v]?v:"perfil");
-  if(!S.perfil) view="perfil";
+  let view=V[v]?v:"perfil";
+  if(!S.visto) view="bienvenida"; else if(view==="bienvenida"||!S.perfil) view="perfil";
   if(view==="perfil"&&S.perfil&&S.locked) view="home";
-  if((view==="extras"||view==="voucher")&&!svc(S.main)) view="limpiezas";
-  // Tras pasar 2 pantallas (extras / tratamiento) ya no se puede volver a las primeras
-  if(["extras","voucher","problema"].includes(view)){ S.locked=true; S.area=(view==="problema"||S.origen==="locales")?"locales":"limpiezas"; save(); }
+  if(view==="extras"&&!svc(S.main)) view="limpiezas";
+  // Tras pasar 2 pantallas (extras / tratamiento) ya no se puede volver a las primeras; «Empezar de nuevo» reinicia
+  if(["extras","problema"].includes(view)){ S.locked=true; S.area=(view==="problema"||S.origen==="locales")?"locales":"limpiezas"; save(); }
   else if(view==="limpiezas"||view==="locales"){ S.area=view; save(); }
   if(view==="home"&&S.locked){ location.replace("#/"+S.area); return; }
   const lg=document.querySelector("header .brand"); if(lg) lg.setAttribute("href","#/"+(S.locked?S.area:(S.perfil?"home":"perfil")));
-  document.getElementById("app").innerHTML=V[view](arg);
-  const key=view+"/"+(arg||""); if(key!==lastView) window.scrollTo(0,0); lastView=key;
+  const app=document.getElementById("app"), key=view+"/"+(arg||""), changed=key!==lastView, f=changed?null:focusKey();
+  app.innerHTML=V[view](arg); lastView=key;
+  document.body.classList.toggle("has-bar",!!app.querySelector(".bar"));
+  if(changed){
+    window.scrollTo(0,0);
+    const h=app.querySelector("h1"); if(h&&started){ h.tabIndex=-1; h.focus({preventScroll:true}); }
+  } else refocus(f);
+  started=true;
 }
 const go=p=>{location.hash="#/"+p};
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-go],[data-perfil],[data-main],[data-extra],[data-onop],[data-oni-change],[data-oni-pick],[data-oni-ok],[data-oni-cancel],[data-none],[data-prob],[data-nivel],[data-wa-voucher],[data-wa-prob],[data-wa-hablar]"); if(!t) return;
+  const t=e.target.closest("[data-go],[data-reset],[data-iniciar],[data-perfil],[data-main],[data-extra],[data-oni-change],[data-oni-pick],[data-oni-ok],[data-oni-cancel],[data-none],[data-prob],[data-nivel],[data-wa-voucher],[data-wa-prob],[data-wa-hablar]"); if(!t) return;
   const d=t.dataset;
   if(d.go!==undefined) return go(d.go);
+  if(d.iniciar!==undefined){ S.visto=true; save(); if(location.hash==="#/perfil") return route(); return go("perfil"); }
+  if(d.reset!==undefined){ S=Object.assign(S0(),{perfil:S.perfil,visto:true}); save(); if(location.hash==="#/home") return route(); return go("home"); }
   if(d.perfil){ S.perfil=d.perfil; if(d.perfil!=="habitual"&&svc(S.main)&&svc(S.main).soloHabitual){S.main=null;S.extras=[];S.none=false;} save(); return go("home"); }
   if(d.main){ if(S.main!==d.main){S.extras=S.extras.filter(x=>adicionalCompatible(x,d.main));} S.main=d.main; S.origen="limpiezas"; save(); return go("extras"); }
-  if(d.onop){ S.oniOpcion=S.oniOpcion===d.onop?null:d.onop; save(); return route(); }
-  if(d.oniChange!==undefined){ return openOniModal(); }
+  if(d.oniChange!==undefined) return openOniModal();
   if(d.oniPick){ oniTmp=d.oniPick; return renderOniModal(); }
-  if(d.oniOk!==undefined){ if(oniTmp){ S.oniOpcion=oniTmp; save(); closeModal(); route(); } return; }
-  if(d.oniCancel!==undefined){ if(!S.oniOpcion) S.extras=S.extras.filter(x=>x!=="tratOni"); save(); closeModal(); return route(); }
+  if(d.oniOk!==undefined){ if(oniTmp){ S.oniOpcion=oniTmp; save(); closeOni(); } return; }
+  if(d.oniCancel!==undefined) return cancelOni();
   if(d.extra){ const era=S.extras.includes(d.extra); if(d.extra==="tratOni"&&era) S.oniOpcion=null; S.none=false; S.extras=era?S.extras.filter(x=>x!==d.extra):[...S.extras,d.extra]; save(); route(); if(d.extra==="tratOni"&&!era) openOniModal(); return; }
   if(d.none!==undefined){ S.none=!S.none; if(S.none) S.extras=[]; save(); return route(); }
   if(d.prob==="onicomicosis"){ // mismo flujo que «Servicio de uñas micóticas», con la imagen
     S.main="micoticas"; S.origen="locales"; S.extras=S.extras.filter(x=>adicionalCompatible(x,"micoticas")); save(); return go("extras"); }
   if(d.prob) return go("problema/"+d.prob);
-  if(d.nivel){ const [pid,lid]=d.nivel.split("|"); S.nivel=S.nivel||{}; if(S.nivel[pid]===lid) delete S.nivel[pid]; else S.nivel[pid]=lid; save(); return route(); }
-  if(d.waHablar){ let q; if(d.waHablar==="v") q=svc(S.main).n; else q=PROBLEMAS.find(x=>x.id===d.waHablar).n; return abrirWA("Hola, BeautyPod. Prefiero hablar con la asistente antes de decidir. Me interesa: "+q+"."); }
+  if(d.nivel){ const [p,l]=d.nivel.split("|"); S.nivel=S.nivel||{}; if(S.nivel[p]===l) delete S.nivel[p]; else S.nivel[p]=l; save(); return route(); }
+  if(d.waHablar){ const q=d.waHablar==="v"?svc(S.main).n:PROBLEMAS.find(x=>x.id===d.waHablar).n; return abrirWA("Hola, BeautyPod. Prefiero hablar con una persona antes de decidir. Me interesa: "+q+"."); }
   if(d.waVoucher!==undefined) return abrirWA(textoVoucher());
   if(d.waProb==="onicomicosis") return abrirWA("Hola, BeautyPod. Quisiera un diagnóstico y solicitar tratamiento para la onicomicosis. Me gustaría coordinar una cita.");
   if(d.waProb){ const p=PROBLEMAS.find(x=>x.id===d.waProb), l=(p.niveles||[]).find(x=>x[0]===(S.nivel||{})[p.id]); return abrirWA("Hola, BeautyPod. Creo que tengo "+p.n.toLowerCase()+(l?" ("+l[1]+")":"")+" y quisiera recibir atención. Me gustaría coordinar una cita."); }
